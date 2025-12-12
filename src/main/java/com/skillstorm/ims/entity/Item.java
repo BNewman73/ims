@@ -19,6 +19,9 @@ public class Item {
   @Column(nullable = false)
   private Integer volume;
 
+  public Item() {
+  }
+
   public Item(String sku, String name, String description, Integer volume) {
     this.sku = sku;
     this.name = name;

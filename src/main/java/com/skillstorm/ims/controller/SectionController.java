@@ -3,6 +3,7 @@ package com.skillstorm.ims.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.skillstorm.ims.dto.SectionWithUsageDTO;
 import com.skillstorm.ims.entity.Section;
 import com.skillstorm.ims.entity.SectionPK;
 import com.skillstorm.ims.service.CapacityService;
@@ -44,6 +45,13 @@ public class SectionController {
     return new ResponseEntity<List<Section>>(sections, HttpStatus.OK);
   }
 
+  @GetMapping("/{warehouseId}/with-usage")
+  public ResponseEntity<List<SectionWithUsageDTO>> getSectionsByWarehouseWithUsage(
+      @PathVariable Integer warehouseId) {
+    List<SectionWithUsageDTO> sections = sectionService.findByWarehouseIdWithUsage(warehouseId);
+    return new ResponseEntity<>(sections, HttpStatus.OK);
+  }
+
   @GetMapping("/{warehouseId}/{sectionNumber}")
   public ResponseEntity<Section> getSectionBySectionPK(@PathVariable Integer warehouseId,
       @PathVariable Integer sectionNumber) {
@@ -63,7 +71,7 @@ public class SectionController {
       @RequestBody Section section) {
     section.setWarehouseId(warehouseId);
     section.setSectionNumber(sectionNumber);
-    Section updatedSection = sectionService.saveSection(section);
+    Section updatedSection = sectionService.updateSection(section);
     return new ResponseEntity<Section>(updatedSection, HttpStatus.OK);
   }
 

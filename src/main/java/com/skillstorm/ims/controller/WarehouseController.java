@@ -25,35 +25,30 @@ public class WarehouseController {
     this.warehouseService = warehouseService;
   }
 
-  // GET all warehouses (/api/warehouses)
   @GetMapping()
   public ResponseEntity<List<Warehouse>> getAllWarehouses() {
     List<Warehouse> warehouses = warehouseService.findAll();
     return new ResponseEntity<>(warehouses, HttpStatus.OK);
   }
 
-  // GET warehouse by ID
   @GetMapping("/{id}")
   public ResponseEntity<Warehouse> getWarehouseById(@PathVariable Integer id) {
     Warehouse warehouse = warehouseService.findById(id);
     return new ResponseEntity<>(warehouse, HttpStatus.OK);
   }
 
-  // POST new warehouse
   @PostMapping
   public ResponseEntity<Warehouse> createWarehouse(@RequestBody Warehouse warehouse) {
     Warehouse newWarehouse = warehouseService.create(warehouse);
     return new ResponseEntity<>(newWarehouse, HttpStatus.CREATED);
   }
 
-  // DELETE existing warehouse
   @DeleteMapping("/{id}")
   public ResponseEntity<Void> deleteWarehouse(@PathVariable Integer id) {
     warehouseService.deleteById(id);
     return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
   }
 
-  // PUT update existing warehouse
   @PutMapping("/{id}")
   public ResponseEntity<Warehouse> updateWarehouse(@PathVariable Integer id,
       @RequestBody Warehouse warehouse) {

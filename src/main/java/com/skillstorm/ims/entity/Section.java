@@ -9,8 +9,8 @@ import jakarta.persistence.IdClass;
 @Entity
 public class Section {
   @Id
-  @Column(name = "warehouse_id") // name of table in db
-  private Integer warehouseId; // must match field in SectionPK
+  @Column(name = "warehouse_id")
+  private Integer warehouseId;
 
   @Id
   @Column(name = "section_number")

@@ -27,28 +27,24 @@ public class ItemController {
     this.itemService = itemService;
   }
 
-  // GET all items
   @GetMapping
   public ResponseEntity<List<Item>> getAllItems() {
     List<Item> items = itemService.findAll();
     return new ResponseEntity<>(items, HttpStatus.OK);
   }
 
-  // GET item by sku
   @GetMapping("/{sku}")
   public ResponseEntity<Item> getItemBySku(@PathVariable String sku) {
     Item item = itemService.findBySku(sku);
     return new ResponseEntity<>(item, HttpStatus.OK);
   }
 
-  // CREATE item
   @PostMapping
   public ResponseEntity<Item> createItem(@RequestBody Item item) {
     Item newItem = itemService.create(item);
     return new ResponseEntity<>(newItem, HttpStatus.CREATED);
   }
 
-  // UPDATE item by sku
   @PutMapping("/{sku}")
   public ResponseEntity<Item> updateItem(@PathVariable String sku,
       @RequestBody Item item) {
@@ -57,7 +53,6 @@ public class ItemController {
     return new ResponseEntity<>(updateditem, HttpStatus.OK);
   }
 
-  // DELETE item by sku
   @DeleteMapping("/{sku}")
   public ResponseEntity<Void> deleteItemBySku(@PathVariable String sku) {
     itemService.deleteBySku(sku);

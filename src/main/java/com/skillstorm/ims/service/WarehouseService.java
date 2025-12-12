@@ -6,7 +6,6 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.skillstorm.ims.entity.Warehouse;
-import com.skillstorm.ims.exception.DuplicateResourceException;
 import com.skillstorm.ims.exception.ResourceNotFoundException;
 import com.skillstorm.ims.repository.WarehouseRepository;
 
@@ -30,7 +29,6 @@ public class WarehouseService {
   }
 
   public Warehouse create(Warehouse warehouse) {
-    throwIfPresent(warehouse.getId());
     return warehouseRepository.save(warehouse);
   }
 
@@ -42,11 +40,6 @@ public class WarehouseService {
   public void deleteById(Integer id) {
     throwIfAbsent(id);
     warehouseRepository.deleteById(id);
-  }
-
-  private void throwIfPresent(Integer id) throws DuplicateResourceException {
-    if (warehouseRepository.findById(id).isPresent())
-      throw new DuplicateResourceException("Warehouse", id.toString());
   }
 
   private void throwIfAbsent(Integer id) throws ResourceNotFoundException {

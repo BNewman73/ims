@@ -7,6 +7,9 @@ import com.skillstorm.ims.entity.Inventory;
 import com.skillstorm.ims.entity.InventoryPK;
 import java.util.List;
 
+// inherits save method (among others)
+// makes db query
+// returns newly created inventory instance
 @Repository
 public interface InventoryRepository extends JpaRepository<Inventory, InventoryPK> {
   List<Inventory> findByItemSku(String itemSku);

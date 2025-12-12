@@ -26,10 +26,8 @@ public class CapacityService {
     this.sectionRepo = sectionRepo;
   }
 
-  /*
-   * volume currently used in a section
-   * volume = SUM(item.volume * item.quantity) for all items in section
-   */
+  // volume currently used in a section
+  // volume = SUM(item.volume * item.quantity) for all items in section
   public int calculateCurrentUsage(Integer warehouseId, Integer sectionNumber) {
     List<Inventory> inventories = inventoryRepo.findByWarehouseIdAndSectionNumber(warehouseId, sectionNumber);
     int volume = 0;
@@ -44,9 +42,7 @@ public class CapacityService {
     return volume;
   }
 
-  /*
-   * calculate remaining capacity (volume) in a section
-   */
+  // calculate remaining capacity (volume) in a section
   public int calculateRemainingCapacity(Integer warehouseId, Integer sectionNumber) {
     int currentUsage = this.calculateCurrentUsage(warehouseId, sectionNumber);
     SectionPK sectionPK = new SectionPK(warehouseId, sectionNumber);
@@ -57,9 +53,7 @@ public class CapacityService {
     return section.get().getCapacity() - currentUsage;
   }
 
-  /*
-   * calculate percentage capacity used
-   */
+  // calculate percentage capacity used
   public double calculatePercentUsed(Integer warehouseId, Integer sectionNumber) {
     int currentUsage = calculateCurrentUsage(warehouseId, sectionNumber);
     SectionPK sectionPK = new SectionPK(warehouseId, sectionNumber);
@@ -70,9 +64,7 @@ public class CapacityService {
     return (currentUsage * 100.0) / section.get().getCapacity();
   }
 
-  /*
-   * check if adding inventory would exceed capacity
-   */
+  // check if adding inventory would exceed capacity
   public boolean hasCapacity(String itemSku, Integer warehouseId, Integer sectionNumber, Integer quantity) {
     Optional<Item> item = itemRepo.findById(itemSku);
     if (!item.isPresent())

@@ -52,8 +52,6 @@ public class InventoryController {
   public ResponseEntity<List<Inventory>> getBySectionPK(@PathVariable Integer warehouseId,
       @PathVariable Integer sectionNumber) {
     List<Inventory> inventory = is.findBySectionPK(warehouseId, sectionNumber);
-    if (inventory.isEmpty())
-      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     return new ResponseEntity<>(inventory, HttpStatus.OK);
   }
 
@@ -64,9 +62,12 @@ public class InventoryController {
     return new ResponseEntity<>(inventory, HttpStatus.OK);
   }
 
+  // receive post request
   @PostMapping
   public ResponseEntity<Inventory> post(@RequestBody Inventory inventory) {
+    // call inventory service
     Inventory createdInventory = is.create(inventory);
+    // create and return our response
     return new ResponseEntity<>(createdInventory, HttpStatus.CREATED);
   }
 
